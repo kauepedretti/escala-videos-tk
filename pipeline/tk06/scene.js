@@ -8,10 +8,10 @@ const lerp = (a, b, s) => a + (b - a) * s;
 const out = document.getElementById('out'), ctx = out.getContext('2d');
 
 const IMG = {};
-const PHOTOS = ['einstein','fenda-dupla','coma','zwicky','positron','cmb','penzias','solar'];
+const PHOTOS = ['einstein','antena','coma','zwicky','positron','cmb','penzias','solar'];
 const CARDS = ['photon','full-armor','neo-photon','prime-photon','neo-prime-photon','photon-lord','cipher','cipher-blade','cipher-x','neo-cipher','tachyon','neo-tachyon','tachyon-primal','dark-matter','antimatter','afterglow','solflare'];
 function load(key, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => { console.log('falta ' + src); r(); }; i.src = src; }); }
-const CR = { einstein: 'Albert Einstein, c. 1905 · foto real', 'fenda-dupla': 'luz em duas fendas: padrão de onda · foto real', coma: 'Aglomerado de Coma · NASA/ESA Hubble',
+const CR = { einstein: 'Albert Einstein · foto real (anos 1920)', antena: 'antena-corneta de Holmdel · Bell Labs', coma: 'Aglomerado de Coma · R. Carroll, R. Gendler, B. Frank',
  zwicky: 'Fritz Zwicky · foto real', positron: 'rastro do pósitron · Carl Anderson, 1932', cmb: 'radiação cósmica de fundo · ESA/Planck',
  penzias: 'Penzias e Wilson · antena de Holmdel', solar: 'o Sol · NASA/SDO' };
 const ph = (t, k) => [t, k, CR[k]];
@@ -25,7 +25,7 @@ const SEG = [
  { k: 'cipher', a: 31.75, b: 48.81, name: 'GALAXY-EYES CIPHER DRAGON', chips: 'XYZ · ATK 3000', chipsAt: [[44.87, 'GRUPO CIPHER']],
    names: [[44.87, 'GALAXY-EYES CIPHER BLADE DRAGON'], [45.92, 'GALAXY-EYES CIPHER X DRAGON'], [47.0, 'NEO GALAXY-EYES CIPHER DRAGON']],
    cards: [[31.75, 'cipher'], [44.87, 'cipher-blade'], [45.92, 'cipher-x'], [47.0, 'neo-cipher']],
-   photos: [ph(31.75, 'fenda-dupla')],
+   photos: [], slit: 37.98,
    facts: [[33.93, 'ONDA DE LUZ', 'o nome dele em japonês'], [37.98, 'PARTÍCULA + ONDA', 'a luz é as duas coisas'], [40.74, 'PHOTON × CIPHER', 'partícula × onda']] },
  { k: 'tachyon', a: 48.81, b: 66.04, name: 'Nº 107 · GALAXY-EYES TACHYON DRAGON', chips: 'XYZ · ATK 3000', chipsAt: [[64.48, 'GRUPO TACHYON']],
    names: [[64.48, 'Nº C107 · NEO TACHYON DRAGON'], [65.2, 'GALAXY-EYES TACHYON PRIMAL']],
@@ -36,7 +36,7 @@ const SEG = [
    facts: [[69.12, 'MATÉRIA ESCURA', 'ninguém vê, mas segura as galáxias'], [73.90, '1933', 'Fritz Zwicky'], [76.6, 'FALTAVA MASSA', 'no Aglomerado de Coma'], [80.4, '~85%', 'de toda a matéria do universo']] },
  { k: 'antimatter', a: 86.12, b: 98.41, name: 'GALAXY-EYES ANTIMATTER DRAGON', chips: 'XYZ · ATK 4000', photos: [ph(86.12, 'positron')],
    facts: [[88.33, 'VERSÃO DE LUZ', 'do Dark Matter'], [90.20, 'ESPELHO', 'da matéria comum'], [92.81, '1932', 'o pósitron, em raios cósmicos']] },
- { k: 'afterglow', a: 98.41, b: 114.83, name: 'GALAXY-EYES AFTERGLOW DRAGON', chips: 'MONSTRO DE EFEITO', photos: [ph(98.41, 'cmb'), ph(107.71, 'penzias')],
+ { k: 'afterglow', a: 98.41, b: 114.83, name: 'GALAXY-EYES AFTERGLOW DRAGON', chips: 'MONSTRO DE EFEITO', photos: [ph(98.41, 'cmb'), ph(107.71, 'penzias'), ph(111.66, 'antena')],
    facts: [[100.78, 'O BRILHO QUE FICA', 'o que "afterglow" quer dizer'], [104.15, 'RADIAÇÃO CÓSMICA', 'de fundo: o que sobrou do Big Bang'], [107.71, '1965', 'Penzias e Wilson'], [111.66, 'COCÔ DE POMBO?', 'a primeira suspeita']] },
  { k: 'solflare', a: 114.83, b: 126.40, name: 'GALAXY-EYES SOLFLARE DRAGON', chips: 'LINK-2 · ATK 2000', photos: [ph(114.83, 'solar')],
    facts: [[117.11, 'EXPLOSÃO SOLAR', 'o que "solar flare" quer dizer'], [119.38, '1859', 'a primeira vista por um humano'], [123.16, 'TELÉGRAFOS', 'soltaram faíscas']] },
@@ -187,6 +187,21 @@ function intro(t, a) {
   txt('DE VERDADE', W / 2, 1250, { size: 84, color: GREEN, alpha: a * eo(clamp((t - 6.5) / 0.4)), stroke: true });
   note(['cartas: © Konami / Kazuki Takahashi'], a);
 }
+function slit(sg, t, a) {
+  const k = eo(clamp((t - sg.slit) / 0.6)); if (k <= 0) return; const bx = 640, sy = 780, scr = 1010, gap = 70;
+  ctx.save(); ctx.globalAlpha = a * k;
+  ctx.fillStyle = '#fff'; ctx.fillRect(bx - 4, 560, 8, sy - gap - 12 - 560); ctx.fillRect(bx - 4, sy - gap + 12, 8, 2 * gap - 24); ctx.fillRect(bx - 4, sy + gap + 12, 8, 1000 - (sy + gap + 12));
+  const ph = (t - sg.slit) * 60;
+  ctx.beginPath(); ctx.rect(bx + 4, 560, scr - bx - 4, 440); ctx.clip();
+  for (const yy of [sy - gap, sy + gap]) for (let r = (ph % 30); r < 420; r += 30) { ctx.globalAlpha = a * k * 0.55 * (1 - r / 420); ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, yy, r, -PI / 2, PI / 2); ctx.stroke(); }
+  ctx.restore(); ctx.save(); ctx.globalAlpha = a * k;
+  for (let y = 560; y < 1000; y += 4) { const d1 = Math.hypot(scr - bx, y - (sy - gap)), d2 = Math.hypot(scr - bx, y - (sy + gap)); const I = Math.pow(Math.cos(PI * (d1 - d2) / 30), 2);
+    ctx.fillStyle = `rgba(60,255,122,${0.15 + 0.85 * I})`; ctx.fillRect(scr, y, 18, 4); }
+  ctx.restore();
+  for (let y = 0; y < 4; y++) { ctx.save(); ctx.globalAlpha = a * k * 0.8; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(560 + y * 18, 700); ctx.lineTo(560 + y * 18, 860); ctx.stroke(); ctx.restore(); }
+  txt('DUAS FENDAS', 800, 530, { size: 26, font: 'JB', weight: 500, color: 'rgba(255,255,255,0.75)', alpha: a * k, shadow: false });
+  txt('esquema ilustrativo', 800, 1035, { size: 24, font: 'JB', weight: 500, color: 'rgba(255,255,255,0.6)', alpha: a * k, shadow: false });
+}
 function tachy(sg, t, a) {
   const k = eo(clamp((t - sg.tachy) / 0.6)); if (k <= 0) return; const x0 = 560, x1 = 1020;
   [[680, 'LUZ', '#fff', 1], [880, 'TÁQUION', GREEN, 1.6]].forEach(([y, lab, col, sp]) => {
@@ -239,7 +254,7 @@ window.renderAt = function (t) {
       if (sg.cards) sg.cards.forEach((c, i) => { const nx = sg.cards[i + 1]; const kin = i === 0 ? 1 : ss(c[0] - 0.05, c[0] + 0.3, t); const kout = nx ? 1 - ss(nx[0] - 0.05, nx[0] + 0.3, t) : 1;
         if (kin * kout > 0) card(c[1], CX - (1 - ck) * 60, CY, CW, a * ck * kin * kout, 1); });
       else card(sg.k, CX - (1 - ck) * 60, CY, CW, a * ck, 1);
-      photoSwitch(sg, t, a, 520, 500, 520, 560, sg.photoMode || 'contain'); if (sg.tachy) tachy(sg, t, a);
+      photoSwitch(sg, t, a, 520, 500, 520, 560, sg.photoMode || 'contain'); if (sg.tachy) tachy(sg, t, a); if (sg.slit) slit(sg, t, a);
       factBlock(sg, t, a);
       note([curPhoto(sg, t)[2], 'carta: © Konami / Kazuki Takahashi'], a);
     }

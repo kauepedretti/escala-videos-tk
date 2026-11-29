@@ -10,3 +10,4 @@ log*.txt
 audio.mp3
 package-lock.json
 align.json
+node_modules

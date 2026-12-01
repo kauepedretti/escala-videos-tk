@@ -11,9 +11,9 @@ const IMG = {};
 const PHOTOS = ['mjolnir','atena','escudo','labrys','caduceu','vajra','chakram','sikhs','dagda','diarmuid','diarmuid2','tristao','lanca','lanca2','rocamadour','capela','danca'];
 const CARDS = ['mjollnir','aegis','achilleshield','labrys','caduceus','scythe','vajra','chakram','dagda','moralltach','beagalltach','failnaught','lancea','durendal'];
 function load(key, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => { console.log('falta ' + src); r(); }; i.src = src; }); }
-const CR = { mjolnir: 'pingente viking do martelo de Thor · peça real', atena: 'Atena com a égide e a Medusa · estátua antiga', escudo: 'escudo de Aquiles · reconstrução (John Flaxman, 1821)',
+const CR = { mjolnir: 'pingente viking do martelo de Thor · peça real', atena: 'égide com a cabeça da Medusa · réplica', escudo: 'escudo de Aquiles · reconstrução (John Flaxman, 1821)',
  labrys: 'machado duplo minoico · Creta', caduceu: 'caduceu (2 cobras) × bastão de Asclépio (1 cobra)', vajra: 'vajra e sino · budismo tibetano', chakram: 'chakram · arma real da Índia',
- sikhs: 'guerreiros sikhs com chakrams no turbante · pintura antiga', dagda: 'o Dagda · ilustração · mito', diarmuid: 'Diarmuid · ilustração · lenda', diarmuid2: 'Diarmuid · ilustração de 1914 · lenda',
+ sikhs: 'guerreiros sikhs com chakrams no turbante · pintura antiga', dagda: 'o Dagda com o bastão e o caldeirão · ilustração · mito', diarmuid: 'Diarmuid · ilustração · lenda', diarmuid2: 'Diarmuid · ilustração de 1914 · lenda',
  tristao: 'Tristão e Isolda · iluminura medieval · lenda', lanca: 'Lança Sagrada · Tesouro Imperial, Viena', lanca2: 'Lança Sagrada · Tesouro Imperial, Viena',
  rocamadour: 'a "Durendal" no paredão · Rocamadour, França', capela: 'Rocamadour, França', danca: 'Dança da Morte · gravura do séc. XIX' };
 const ph = (t, k) => [t, k, CR[k]];
